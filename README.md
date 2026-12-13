@@ -105,6 +105,7 @@ For website management, content updates, and administrative matters related to *
 - [🚀 PANORAFUS.AI — Approved Final Execution Implementation](PANORAFUS_AI_FINAL_REVIEW.md)
 - [🌍 Trust Build in PANORAFUS.AI — All Around the Globe](GLOBAL_TRUST.md)
 - [📊 PANORAFUS.AI Global Dashboard](PANORAFUS_DASHBOARD.md)
+- [📱 PANORAFUS.AI Mobile App — Google Play & Apple App Store](MOBILE_APP.md)
 - [🎛️ PANORAFUS.AI Studio — At-a-Glance Church Services](PANORAFUS_AI_STUDIO.md)
 - [🤖 PANORAFUS.AI Robotic Services](ROBOTIC_SERVICES.md)
 - [🌍 Global Deployment Strategy](GLOBAL_DEPLOYMENT.md)

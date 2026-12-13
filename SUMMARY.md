@@ -3,6 +3,7 @@
 - [PANORAFUS.AI](README.md)
 - [🌍 Global Trust](GLOBAL_TRUST.md)
 - [📊 PANORAFUS Dashboard](PANORAFUS_DASHBOARD.md)
+- [📱 PANORAFUS.AI Mobile App](MOBILE_APP.md)
 - [🎛️ PANORAFUS.AI Studio](PANORAFUS_AI_STUDIO.md)
 - [🤖 Robotic Services](ROBOTIC_SERVICES.md)
 - [🌍 Global Deployment](GLOBAL_DEPLOYMENT.md)

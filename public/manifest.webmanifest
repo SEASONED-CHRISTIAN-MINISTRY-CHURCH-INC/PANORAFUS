@@ -1,0 +1,20 @@
+{
+  "name": "PANORAFUS.AI — Global Scripture & Ministry Network",
+  "short_name": "PANORAFUS.AI",
+  "description": "Scripture-centered devotional platform carrying the living Word of God to institutions and communities around the globe.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

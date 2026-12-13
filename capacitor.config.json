@@ -1,0 +1,16 @@
+{
+  "appId": "com.seasonedchristianministrychurch.panorafus",
+  "appName": "PANORAFUS.AI",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

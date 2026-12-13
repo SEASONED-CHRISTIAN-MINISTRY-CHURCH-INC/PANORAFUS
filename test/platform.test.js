@@ -109,6 +109,17 @@ test('platform API serves health, institution, and chatbot responses', async () 
     const chat = await chatResponse.json();
     assert.ok(chat.answer.includes('PANORAFUS.AI'));
     assert.ok(Array.isArray(chat.citations));
+
+    const pwaResponse = await fetch(`http://127.0.0.1:${port}/app`);
+    assert.equal(pwaResponse.status, 200);
+    const pwaHtml = await pwaResponse.text();
+    assert.ok(pwaHtml.includes('manifest.webmanifest'));
+
+    const manifestResponse = await fetch(`http://127.0.0.1:${port}/manifest.webmanifest`);
+    assert.equal(manifestResponse.status, 200);
+    const manifest = await manifestResponse.json();
+    assert.equal(manifest.short_name, 'PANORAFUS.AI');
+    assert.equal(manifest.display, 'standalone');
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
@@ -384,6 +395,13 @@ test('document summary skips PANORAFUS masthead branding sections', () => {
   const summary = extractDocumentSummary(fs.readFileSync(path.join(repoRoot, 'FIGURES_AND_SHADOWS_SUBSTANCE.md'), 'utf8'), '🕯️ FIGURES AND SHADOWS — SUBSTANCE', 'FIGURES_AND_SHADOWS_SUBSTANCE.md');
   assert.doesNotMatch(summary, /Pivotal Head of the Global Network/i);
   assert.match(summary, /An Eschatology-Centered Biblical Study of Types, Shadows, and Fulfillment in Jesus Christ/i);
+});
+
+test('capacitor config defines Android and iOS bundle metadata', () => {
+  const capConfig = JSON.parse(fs.readFileSync(path.join(repoRoot, 'capacitor.config.json'), 'utf8'));
+  assert.equal(capConfig.appId, 'com.seasonedchristianministrychurch.panorafus');
+  assert.equal(capConfig.appName, 'PANORAFUS.AI');
+  assert.equal(capConfig.webDir, 'public');
 });
 
 test('dashboard file generation recomputes KPI metrics after writing', { concurrency: false }, () => {
