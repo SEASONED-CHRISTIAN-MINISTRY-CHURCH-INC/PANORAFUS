@@ -114,6 +114,8 @@ test('platform API serves health, institution, and chatbot responses', async () 
     assert.equal(pwaResponse.status, 200);
     const pwaHtml = await pwaResponse.text();
     assert.ok(pwaHtml.includes('manifest.webmanifest'));
+    assert.ok(pwaHtml.includes('Open Public Access'));
+    assert.ok(pwaHtml.includes('/api/products'));
 
     const manifestResponse = await fetch(`http://127.0.0.1:${port}/manifest.webmanifest`);
     assert.equal(manifestResponse.status, 200);

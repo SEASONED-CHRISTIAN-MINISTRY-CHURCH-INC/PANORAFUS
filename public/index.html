@@ -124,14 +124,42 @@
     </header>
 
     <section class="card">
-      <h2>Global Network Reading</h2>
-      <p class="muted">PAN (Father) · ORA (Son) · FUS (Holy Spirit) — carrying the Word of God to all six continents.</p>
+      <h2>Global Network Reading · Open Public Access</h2>
+      <p class="muted">PAN (Father) · ORA (Son) · FUS (Holy Spirit) — all public reading, institution search, AI Q&amp;A, and feeds are open without login.</p>
       <div class="grid" id="metrics-grid">
         <div class="metric"><span class="muted">Active Regions</span><strong id="m-regions">—</strong></div>
         <div class="metric"><span class="muted">Institutions</span><strong id="m-institutions">—</strong></div>
         <div class="metric"><span class="muted">Docs Tracked</span><strong id="m-docs">—</strong></div>
         <div class="metric"><span class="muted">Top Region</span><strong id="m-top">—</strong></div>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>App Settings &amp; Language</h2>
+      <div class="row">
+        <select id="lang-select" aria-label="Language edition" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);">
+          <option value="en">🇺🇸 English (EN)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+          <option value="pt">🇵🇹 Português (PT)</option>
+          <option value="ar">🇸🇦 العربية (AR)</option>
+          <option value="zh">🇨🇳 中文简体 (ZH)</option>
+          <option value="hi">🇮🇳 हिन्दी (HI)</option>
+        </select>
+        <span class="muted" id="access-status" style="align-self:center;">Public Access: Enabled</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Visibility, Growth &amp; Membership Plans</h2>
+      <p class="muted">Grow global visibility through our syndication feeds and institution directory, or support PANORAFUS.AI through membership tiers and sponsorship.</p>
+      <ul id="plans-list"></ul>
+      <p class="muted" style="margin-top:10px;">
+        Feeds: <a href="/syndication/feed.json" style="color:var(--accent);">JSON Feed</a> ·
+        <a href="/syndication/feed.xml" style="color:var(--accent);">RSS Feed</a> ·
+        Support: <a href="https://github.com/sponsors/jpaul11-code" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Sponsors</a> ·
+        <a href="https://www.seasonedchristianministrychurch.com" target="_blank" rel="noopener" style="color:var(--accent);">Seasoned Christian Ministry Church</a>
+      </p>
     </section>
 
     <section class="card">
@@ -237,7 +265,24 @@
       }
     });
 
+    async function loadPlans() {
+      const list = document.getElementById('plans-list');
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) return;
+        const catalog = await res.json();
+        list.innerHTML = '';
+        (catalog.plans || []).forEach((plan) => {
+          const li = document.createElement('li');
+          const price = plan.amountMinor === 0 ? 'Free' : `$${(plan.amountMinor / 100).toFixed(0)}/mo`;
+          li.textContent = `${plan.name} (${price}) — ${plan.summary}`;
+          list.appendChild(li);
+        });
+      } catch (_) {}
+    }
+
     loadDashboard();
+    loadPlans();
   </script>
 </body>
 </html>

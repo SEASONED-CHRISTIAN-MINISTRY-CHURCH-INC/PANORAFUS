@@ -12,6 +12,7 @@ PANORAFUS.AI ships a Progressive Web App (PWA) under `public/` and a Capacitor w
 - **Bundle / Application ID:** `com.seasonedchristianministrychurch.panorafus`
 - **Web Bundle Directory:** `public/` (`index.html`, `manifest.webmanifest`, `sw.js`, `icons/icon.svg`)
 - **PWA Entry Route:** `/app` (when running `npm start`)
+- **Access Model:** Open public access (no login required for reading, institution search, AI Q&A, membership catalog, or syndication feeds)
 
 ---
 
