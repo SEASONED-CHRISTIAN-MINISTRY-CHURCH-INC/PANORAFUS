@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAM_ID.com.seasonedchristianministrychurch.panorafus",
+        "paths": ["/", "/app", "/app/*", "/api/*"]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAM_ID.com.seasonedchristianministrychurch.panorafus"]
+  }
+}

@@ -48,6 +48,9 @@ function sendText(response, statusCode, body) {
 }
 
 function getContentType(filePath) {
+  if (path.basename(filePath) === 'apple-app-site-association') {
+    return 'application/json; charset=utf-8';
+  }
   return CONTENT_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
 }
 
@@ -120,7 +123,12 @@ async function handleRequest(request, response, config) {
   }
 
   if (segments[0] !== 'api') {
-    const relativePath = url.pathname === '/app' ? 'index.html' : url.pathname.replace(/^\/+/, '');
+    let relativePath = url.pathname.replace(/^\/+/, '');
+    if (url.pathname === '/app') {
+      relativePath = 'index.html';
+    } else if (url.pathname === '/privacy') {
+      relativePath = 'privacy.html';
+    }
     const requestedPath = path.resolve(config.publicDir, relativePath);
     if (!requestedPath.startsWith(path.resolve(config.publicDir))) {
       sendText(response, 403, 'Forbidden');

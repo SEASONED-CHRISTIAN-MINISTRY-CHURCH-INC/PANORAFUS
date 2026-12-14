@@ -122,6 +122,21 @@ test('platform API serves health, institution, and chatbot responses', async () 
     const manifest = await manifestResponse.json();
     assert.equal(manifest.short_name, 'PANORAFUS.AI');
     assert.equal(manifest.display, 'standalone');
+
+    const privacyResponse = await fetch(`http://127.0.0.1:${port}/privacy`);
+    assert.equal(privacyResponse.status, 200);
+    const privacyHtml = await privacyResponse.text();
+    assert.ok(privacyHtml.includes('Privacy Policy'));
+
+    const assetLinksResponse = await fetch(`http://127.0.0.1:${port}/.well-known/assetlinks.json`);
+    assert.equal(assetLinksResponse.status, 200);
+    const assetLinks = await assetLinksResponse.json();
+    assert.equal(assetLinks[0].target.package_name, 'com.seasonedchristianministrychurch.panorafus');
+
+    const aasaResponse = await fetch(`http://127.0.0.1:${port}/.well-known/apple-app-site-association`);
+    assert.equal(aasaResponse.status, 200);
+    const aasa = await aasaResponse.json();
+    assert.ok(aasa.applinks.details[0].appID.includes('com.seasonedchristianministrychurch.panorafus'));
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

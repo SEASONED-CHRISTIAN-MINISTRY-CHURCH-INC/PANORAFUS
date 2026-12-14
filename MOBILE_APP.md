@@ -55,5 +55,32 @@ In Xcode (macOS): select your Team signing certificate, **Product → Archive**,
 
 ---
 
+## 4. Store Verification, Privacy Policy & Deep Links
+
+Both **Google Play Console** and **Apple App Store Connect** require verified domain links and a public privacy policy:
+
+- **Privacy Policy:** `/privacy` (`public/privacy.html`)
+- **Google Play App Links:** `/.well-known/assetlinks.json` (`public/.well-known/assetlinks.json`) — replace `REPLACE_WITH_GOOGLE_PLAY_APP_SIGNING_SHA256_FINGERPRINT` with your Play App Signing SHA-256 fingerprint.
+- **Apple Universal Links:** `/.well-known/apple-app-site-association` (`public/.well-known/apple-app-site-association`) — replace `TEAM_ID` with your Apple Developer Team ID.
+
+---
+
+## 5. Firebase / FlutterFire Integration (`firebase/flutterfire`)
+
+For native Flutter mobile builds using [FlutterFire](https://github.com/firebase/flutterfire) (`firebase_core`, `firebase_messaging`, `firebase_analytics`):
+
+```bash
+dart pub global activate flutterfire_cli
+flutterfire configure \
+  --project=panorafus-ai \
+  --android-package-name=com.seasonedchristianministrychurch.panorafus \
+  --ios-bundle-id=com.seasonedchristianministrychurch.panorafus
+```
+
+- **Android:** Place the generated `google-services.json` in `android/app/` (never commit private keys/secrets).
+- **iOS:** Place `GoogleService-Info.plist` in `ios/Runner/` and enable Push Notifications + Associated Domains (`applinks:www.seasonedchristianministrychurch.com`) in Xcode.
+
+---
+
 **Selina** — *Website Manager, PANORAFUS.AI / Seasoned Christian Ministry Church*  
 🌐 [www.seasonedchristianministrychurch.com](https://www.seasonedchristianministrychurch.com)
