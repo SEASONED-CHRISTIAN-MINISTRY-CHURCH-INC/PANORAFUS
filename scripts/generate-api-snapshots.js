@@ -11,6 +11,7 @@ const {
 } = require('../src/repository-data');
 const { createDashboardSnapshot } = require('../src/dashboard');
 const { createSyndicationSnapshot } = require('../src/syndication');
+const { createWorldometerSnapshot } = require('../src/worldometer');
 
 function writeJson(filePath, payload) {
   fs.writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`);
@@ -29,6 +30,7 @@ writeJson(path.join(outputDir, 'health.json'), {
   metrics: getRepositoryMetrics(repoRoot)
 });
 writeJson(path.join(outputDir, 'dashboard.json'), createDashboardSnapshot(repoRoot));
+writeJson(path.join(outputDir, 'worldometer.json'), createWorldometerSnapshot(repoRoot));
 writeJson(path.join(outputDir, 'institutions.json'), {
   total: institutions.length,
   items: institutions

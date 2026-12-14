@@ -40,6 +40,7 @@ doc_files=(
   "SEE_THE_WORD.md"
   "PANORAFUS_DASHBOARD.md"
   "MOBILE_APP.md"
+  "WORLDOMETER.md"
   "PANORAFUS_AI_STUDIO.md"
   "PNRF_STOCK.md"
   "ROBOTIC_SERVICES.md"

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-02T19:59:33.177Z",
+  "generatedAt": "2026-12-06T06:01:40.144Z",
   "dataSources": [
     "Top-level PANORAFUS.AI documentation files",
     "Git commit history for the current calendar year",
@@ -149,11 +149,11 @@
     {
       "monthIndex": 10,
       "month": "November",
-      "commits": 0,
-      "docsTouched": 0,
-      "workflowChanges": 0,
-      "codeChanges": 0,
-      "totalActivity": 0
+      "commits": 1,
+      "docsTouched": 403,
+      "workflowChanges": 7,
+      "codeChanges": 48,
+      "totalActivity": 459
     },
     {
       "monthIndex": 11,
@@ -166,16 +166,16 @@
     }
   ],
   "kpis": {
-    "documentationFiles": 54,
-    "documentationLines": 9299,
-    "externalLinks": 97,
+    "documentationFiles": 55,
+    "documentationLines": 9431,
+    "externalLinks": 98,
     "workflows": 7,
     "institutionsIndexed": 177,
     "dashboardPlaceholders": 0
   },
   "trending": {
     "headline": "TRENDING \"PANORAFUS.AI\" TODAY THROUGH THE SIX CONTINENTS.",
-    "generatedDate": "2026-11-02",
+    "generatedDate": "2026-12-06",
     "activeRegions": 6,
     "totalRegions": 6,
     "institutionsIndexed": 177,

@@ -6,9 +6,10 @@
   "scripts": {
     "docs:check": "bash scripts/validate-docs.sh",
     "dashboard:generate": "node scripts/generate-dashboard.js",
+    "worldometer:generate": "node scripts/generate-worldometer.js",
     "api:generate": "node scripts/generate-api-snapshots.js",
     "syndication:generate": "node scripts/generate-syndication.js",
-    "platform:generate": "npm run dashboard:generate && npm run api:generate && npm run syndication:generate",
+    "platform:generate": "npm run dashboard:generate && npm run worldometer:generate && npm run api:generate && npm run syndication:generate",
     "mobile:sync": "npx cap sync",
     "mobile:android": "npx cap open android",
     "mobile:ios": "npx cap open ios",

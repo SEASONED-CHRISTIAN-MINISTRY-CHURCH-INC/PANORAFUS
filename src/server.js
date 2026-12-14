@@ -14,6 +14,7 @@ const {
 } = require('./repository-data');
 const { createDashboardSnapshot } = require('./dashboard');
 const { createSyndicationSnapshot } = require('./syndication');
+const { createWorldometerSnapshot } = require('./worldometer');
 const { getProductCatalog } = require('./products');
 
 const CONTENT_TYPES = {
@@ -111,6 +112,7 @@ async function handleRequest(request, response, config) {
       endpoints: [
         '/api/health',
         '/api/dashboard',
+        '/api/worldometer',
         '/api/products',
         '/api/institutions',
         '/api/institutions/search?q=keyword',
@@ -155,6 +157,11 @@ async function handleRequest(request, response, config) {
 
   if (url.pathname === '/api/dashboard') {
     sendJson(response, 200, createDashboardSnapshot(repoRoot));
+    return;
+  }
+
+  if (url.pathname === '/api/worldometer' && request.method === 'GET') {
+    sendJson(response, 200, createWorldometerSnapshot(repoRoot));
     return;
   }
 

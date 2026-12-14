@@ -14,6 +14,7 @@ const {
 } = require('../src/repository-data');
 const { createDashboardSnapshot, generateDashboardFile, generateDashboardMarkdown } = require('../src/dashboard');
 const { createSyndicationSnapshot, mergeSyndicationItems } = require('../src/syndication');
+const { createWorldometerSnapshot, generateWorldometerMarkdown } = require('../src/worldometer');
 const { createServer } = require('../src/server');
 
 const repoRoot = path.resolve(__dirname, '..');
@@ -103,6 +104,14 @@ test('platform API serves health, institution, and chatbot responses', async () 
     const region = await regionResponse.json();
     assert.equal(region.filterType, 'region');
     assert.ok(region.total > 0);
+
+    const worldometerResponse = await fetch(`http://127.0.0.1:${port}/api/worldometer`);
+    assert.equal(worldometerResponse.status, 200);
+    const worldometer = await worldometerResponse.json();
+    assert.equal(worldometer.service, 'PANORAFUS.AI Worldometer');
+    assert.equal(worldometer.globalCounters.totalRegions, 6);
+    assert.ok(worldometer.globalCounters.institutionsIndexed > 0);
+    assert.equal(worldometer.regions.length, 6);
 
     const chatResponse = await fetch(`http://127.0.0.1:${port}/api/chat?q=What does PANORAFUS say about robotic services?`);
     assert.equal(chatResponse.status, 200);
@@ -464,4 +473,18 @@ test('dashboard file generation recomputes KPI metrics after writing', { concurr
       delete require.cache[dashboardModulePath];
     }
   }
+});
+
+test('worldometer snapshot and markdown include global reading counters', () => {
+  const snapshot = createWorldometerSnapshot(repoRoot);
+  const markdown = generateWorldometerMarkdown(snapshot);
+
+  assert.equal(snapshot.service, 'PANORAFUS.AI Worldometer');
+  assert.equal(snapshot.globalCounters.activeRegions, 6);
+  assert.equal(snapshot.globalCounters.totalRegions, 6);
+  assert.equal(snapshot.globalCounters.languagesSupported, 7);
+  assert.ok(snapshot.globalCounters.institutionsIndexed > 0);
+  assert.ok(snapshot.regions.every((region) => typeof region.sharePercent === 'number'));
+  assert.ok(markdown.includes('PANORAFUS.AI Worldometer'));
+  assert.ok(markdown.includes('/api/worldometer'));
 });

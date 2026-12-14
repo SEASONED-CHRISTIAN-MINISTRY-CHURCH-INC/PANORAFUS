@@ -1,0 +1,154 @@
+{
+  "service": "PANORAFUS.AI Worldometer",
+  "generatedAt": "2026-12-06T06:01:40.154Z",
+  "headline": "PANORAFUS.AI WORLDOMETER — GLOBAL READING AROUND THE GLOBE",
+  "globalCounters": {
+    "activeRegions": 6,
+    "totalRegions": 6,
+    "institutionsIndexed": 177,
+    "countriesCovered": 39,
+    "traditionsCovered": 6,
+    "languagesSupported": 7,
+    "documentationFiles": 55,
+    "documentationLines": 9431,
+    "externalLinks": 98,
+    "workflows": 7
+  },
+  "regions": [
+    {
+      "region": "Americas",
+      "regionSlug": "americas",
+      "institutionsIndexed": 63,
+      "countriesCovered": 2,
+      "traditionsCovered": 6,
+      "categoriesCovered": 26,
+      "sharePercent": 35.6,
+      "status": "active"
+    },
+    {
+      "region": "Europe",
+      "regionSlug": "europe",
+      "institutionsIndexed": 38,
+      "countriesCovered": 11,
+      "traditionsCovered": 6,
+      "categoriesCovered": 18,
+      "sharePercent": 21.5,
+      "status": "active"
+    },
+    {
+      "region": "Africa",
+      "regionSlug": "africa",
+      "institutionsIndexed": 8,
+      "countriesCovered": 5,
+      "traditionsCovered": 3,
+      "categoriesCovered": 5,
+      "sharePercent": 4.5,
+      "status": "active"
+    },
+    {
+      "region": "Asia-Pacific",
+      "regionSlug": "asia-pacific",
+      "institutionsIndexed": 33,
+      "countriesCovered": 6,
+      "traditionsCovered": 5,
+      "categoriesCovered": 14,
+      "sharePercent": 18.6,
+      "status": "active"
+    },
+    {
+      "region": "Middle East",
+      "regionSlug": "middle-east",
+      "institutionsIndexed": 20,
+      "countriesCovered": 5,
+      "traditionsCovered": 4,
+      "categoriesCovered": 11,
+      "sharePercent": 11.3,
+      "status": "active"
+    },
+    {
+      "region": "Global Online",
+      "regionSlug": "global-online",
+      "institutionsIndexed": 15,
+      "countriesCovered": 10,
+      "traditionsCovered": 4,
+      "categoriesCovered": 8,
+      "sharePercent": 8.5,
+      "status": "active"
+    }
+  ],
+  "traditions": [
+    {
+      "tradition": "Buddhist",
+      "institutionsIndexed": 24,
+      "countriesCovered": 13,
+      "regionsCovered": 4
+    },
+    {
+      "tradition": "Christian",
+      "institutionsIndexed": 54,
+      "countriesCovered": 18,
+      "regionsCovered": 6
+    },
+    {
+      "tradition": "Hindu",
+      "institutionsIndexed": 21,
+      "countriesCovered": 4,
+      "regionsCovered": 4
+    },
+    {
+      "tradition": "Islamic",
+      "institutionsIndexed": 25,
+      "countriesCovered": 12,
+      "regionsCovered": 5
+    },
+    {
+      "tradition": "Jewish",
+      "institutionsIndexed": 24,
+      "countriesCovered": 3,
+      "regionsCovered": 3
+    },
+    {
+      "tradition": "Other",
+      "institutionsIndexed": 29,
+      "countriesCovered": 8,
+      "regionsCovered": 6
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "path": "README.md"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "path": "lang/es/WORLDOMETER.md"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "path": "lang/fr/WORLDOMETER.md"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "path": "lang/pt/WORLDOMETER.md"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "path": "lang/ar/WORLDOMETER.md"
+    },
+    {
+      "code": "zh",
+      "name": "中文简体",
+      "path": "lang/zh/WORLDOMETER.md"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "path": "lang/hi/WORLDOMETER.md"
+    }
+  ]
+}

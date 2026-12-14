@@ -22,6 +22,11 @@ const {
   createSyndicationSnapshot,
   writeSyndicationArtifacts
 } = require('./src/syndication');
+const {
+  createWorldometerSnapshot,
+  generateWorldometerFile,
+  generateWorldometerMarkdown
+} = require('./src/worldometer');
 
 /**
  * PANORAFUS.AI package runner entry point.
@@ -47,8 +52,11 @@ module.exports = {
   createDashboardSnapshot,
   createServer,
   createSyndicationSnapshot,
+  createWorldometerSnapshot,
   generateDashboardFile,
   generateDashboardMarkdown,
+  generateWorldometerFile,
+  generateWorldometerMarkdown,
   getInstitutionIndex,
   getRepositoryMetrics,
   listRegionMetrics,

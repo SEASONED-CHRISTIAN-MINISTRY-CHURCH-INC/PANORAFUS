@@ -11,10 +11,10 @@
     }
   },
   "metrics": {
-    "generatedAt": "2026-11-02T19:59:33.147Z",
-    "docsCount": 54,
-    "docsLines": 9299,
-    "externalLinks": 97,
+    "generatedAt": "2026-12-06T06:01:40.124Z",
+    "docsCount": 55,
+    "docsLines": 9431,
+    "externalLinks": 98,
     "workflowCount": 7,
     "languages": [
       "en",
@@ -216,11 +216,11 @@
       {
         "monthIndex": 10,
         "month": "November",
-        "commits": 0,
-        "docsTouched": 0,
-        "workflowChanges": 0,
-        "codeChanges": 0,
-        "totalActivity": 0
+        "commits": 1,
+        "docsTouched": 403,
+        "workflowChanges": 7,
+        "codeChanges": 48,
+        "totalActivity": 459
       },
       {
         "monthIndex": 11,
