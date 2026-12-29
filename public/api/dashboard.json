@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T21:54:27.045Z",
+  "generatedAt": "2026-12-29T14:19:53.515Z",
   "dataSources": [
     "Top-level PANORAFUS.AI documentation files",
     "Git commit history for the current calendar year",
@@ -149,33 +149,33 @@
     {
       "monthIndex": 10,
       "month": "November",
-      "commits": 11,
-      "docsTouched": 12,
+      "commits": 12,
+      "docsTouched": 14,
       "workflowChanges": 1,
       "codeChanges": 0,
-      "totalActivity": 24
+      "totalActivity": 27
     },
     {
       "monthIndex": 11,
       "month": "December",
-      "commits": 0,
+      "commits": 3,
       "docsTouched": 0,
-      "workflowChanges": 0,
+      "workflowChanges": 1,
       "codeChanges": 0,
-      "totalActivity": 0
+      "totalActivity": 4
     }
   ],
   "kpis": {
     "documentationFiles": 54,
-    "documentationLines": 9298,
+    "documentationLines": 9299,
     "externalLinks": 97,
-    "workflows": 6,
+    "workflows": 7,
     "institutionsIndexed": 177,
     "dashboardPlaceholders": 0
   },
   "trending": {
     "headline": "TRENDING \"PANORAFUS.AI\" TODAY THROUGH THE SIX CONTINENTS.",
-    "generatedDate": "2026-11-23",
+    "generatedDate": "2026-12-29",
     "activeRegions": 6,
     "totalRegions": 6,
     "institutionsIndexed": 177,
@@ -190,6 +190,7 @@
     "autopilot-health.yml",
     "content-syndication.yml",
     "docs-autopilot.yml",
+    "main.yml",
     "mdbook.yml",
     "npm-publish.yml",
     "robotic-services.yml"

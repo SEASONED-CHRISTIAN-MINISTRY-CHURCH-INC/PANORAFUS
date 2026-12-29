@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-23T21:54:27.078Z",
+  "generatedAt": "2026-12-29T14:19:53.549Z",
   "dashboard": {
-    "generatedAt": "2026-11-23T21:54:27.078Z",
+    "generatedAt": "2026-12-29T14:19:53.549Z",
     "dataSources": [
       "Top-level PANORAFUS.AI documentation files",
       "Git commit history for the current calendar year",
@@ -151,33 +151,33 @@
       {
         "monthIndex": 10,
         "month": "November",
-        "commits": 11,
-        "docsTouched": 12,
+        "commits": 12,
+        "docsTouched": 14,
         "workflowChanges": 1,
         "codeChanges": 0,
-        "totalActivity": 24
+        "totalActivity": 27
       },
       {
         "monthIndex": 11,
         "month": "December",
-        "commits": 0,
+        "commits": 3,
         "docsTouched": 0,
-        "workflowChanges": 0,
+        "workflowChanges": 1,
         "codeChanges": 0,
-        "totalActivity": 0
+        "totalActivity": 4
       }
     ],
     "kpis": {
       "documentationFiles": 54,
-      "documentationLines": 9298,
+      "documentationLines": 9299,
       "externalLinks": 97,
-      "workflows": 6,
+      "workflows": 7,
       "institutionsIndexed": 177,
       "dashboardPlaceholders": 0
     },
     "trending": {
       "headline": "TRENDING \"PANORAFUS.AI\" TODAY THROUGH THE SIX CONTINENTS.",
-      "generatedDate": "2026-11-23",
+      "generatedDate": "2026-12-29",
       "activeRegions": 6,
       "totalRegions": 6,
       "institutionsIndexed": 177,
@@ -192,6 +192,7 @@
       "autopilot-health.yml",
       "content-syndication.yml",
       "docs-autopilot.yml",
+      "main.yml",
       "mdbook.yml",
       "npm-publish.yml",
       "robotic-services.yml"
@@ -202,9 +203,9 @@
       "title": "PANORAFUS.AI — Global Dashboard Page",
       "summary": "PANORAFUS.AI dashboard overview powered by live repository metrics, indexed institution data, and workflow automation status.",
       "file": "PANORAFUS_DASHBOARD.md",
-      "committedAt": "2026-11-21T16:40:05Z",
+      "committedAt": "2026-11-23T21:54:28Z",
       "url": "https://github.com/jpaul11-code/PANORAFUS/blob/main/PANORAFUS_DASHBOARD.md",
-      "sha": "5d5946676c02d188ce66da73a9112299fa74b985"
+      "sha": "24ef15e82461550787defee18e978656e04a9954"
     },
     {
       "title": "PANORAFUS.AI",

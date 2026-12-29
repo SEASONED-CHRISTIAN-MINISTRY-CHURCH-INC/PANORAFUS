@@ -11,11 +11,11 @@
     }
   },
   "metrics": {
-    "generatedAt": "2026-11-23T21:54:27.001Z",
+    "generatedAt": "2026-12-29T14:19:53.475Z",
     "docsCount": 54,
-    "docsLines": 9298,
+    "docsLines": 9299,
     "externalLinks": 97,
-    "workflowCount": 6,
+    "workflowCount": 7,
     "languages": [
       "en",
       "ar",
@@ -29,6 +29,7 @@
       "autopilot-health.yml",
       "content-syndication.yml",
       "docs-autopilot.yml",
+      "main.yml",
       "mdbook.yml",
       "npm-publish.yml",
       "robotic-services.yml"
@@ -215,20 +216,20 @@
       {
         "monthIndex": 10,
         "month": "November",
-        "commits": 11,
-        "docsTouched": 12,
+        "commits": 12,
+        "docsTouched": 14,
         "workflowChanges": 1,
         "codeChanges": 0,
-        "totalActivity": 24
+        "totalActivity": 27
       },
       {
         "monthIndex": 11,
         "month": "December",
-        "commits": 0,
+        "commits": 3,
         "docsTouched": 0,
-        "workflowChanges": 0,
+        "workflowChanges": 1,
         "codeChanges": 0,
-        "totalActivity": 0
+        "totalActivity": 4
       }
     ]
   }

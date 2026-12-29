@@ -1,11 +1,11 @@
 # PANORAFUS.AI Weekly Content Digest
 
-Generated at: 2026-11-23T21:54:27.325Z
+Generated at: 2026-12-29T14:19:53.813Z
 
 ## Dashboard Summary
 
 - Documentation files tracked: 54
-- Workflow automations tracked: 6
+- Workflow automations tracked: 7
 - Institutions indexed: 177
 
 ## Recent Content Updates
