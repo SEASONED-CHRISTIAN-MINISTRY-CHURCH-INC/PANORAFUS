@@ -31,8 +31,34 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate dashboard, API snapshots, and syndication feeds
-        run: npm run platform:generate
+      - name: Generate and push artifact updates
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git reset --hard "refs/remotes/origin/${BRANCH}"
+            git clean -fd -- PANORAFUS_DASHBOARD.md public/api public/syndication
+            base=$(git rev-parse HEAD)
+            npm run platform:generate
+            git add PANORAFUS_DASHBOARD.md public/api public/syndication
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              break
+            fi
+            git commit -m "chore: refresh PANORAFUS.AI platform artifacts [skip ci]"
+            if git push origin "HEAD:refs/heads/${BRANCH}"; then
+              break
+            fi
+            git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            if [ "$(git rev-parse "refs/remotes/origin/${BRANCH}")" = "$base" ] || [ "$attempt" -eq 3 ]; then
+              echo "Unable to push generated artifacts." >&2
+              exit 1
+            fi
+            echo "Branch advanced; regenerating artifacts (attempt $((attempt + 1)))."
+          done
 
       - name: Upload platform artifacts
         uses: actions/upload-artifact@v4
@@ -42,15 +68,3 @@ jobs:
             PANORAFUS_DASHBOARD.md
             public/api
             public/syndication
-
-      - name: Commit and push artifact updates
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PANORAFUS_DASHBOARD.md public/api public/syndication
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore: refresh PANORAFUS.AI platform artifacts [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
-          fi

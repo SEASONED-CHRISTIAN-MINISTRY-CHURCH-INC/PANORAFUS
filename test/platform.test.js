@@ -5,7 +5,7 @@ const os = require('node:os');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const {
   extractDocumentSummary,
   getInstitutionIndex,
@@ -66,8 +66,92 @@ test('content syndication workflow pushes generated artifacts directly', () => {
   assert.ok(fs.existsSync(workflowPath));
   const workflow = fs.readFileSync(workflowPath, 'utf8');
 
-  assert.match(workflow, /git push origin HEAD:\$\{\{ github\.ref_name \}\}/);
+  assert.match(workflow, /git push origin "HEAD:refs\/heads\/\$\{BRANCH\}"/);
+  assert.ok(workflow.indexOf('- name: Upload platform artifacts') > workflow.indexOf('npm run platform:generate'));
   assert.doesNotMatch(workflow, /create-pull-request/);
+});
+
+test('artifact publication retries branch races and handles no changes and push errors', () => {
+  const workflow = fs.readFileSync(path.join(repoRoot, '.github', 'workflows', 'content-syndication.yml'), 'utf8');
+  const step = workflow.match(/- name: Generate and push artifact updates\n[\s\S]*?        run: \|\n([\s\S]*?)\n      - name:/);
+  assert.ok(step);
+  const script = step[1].split('\n').map((line) => line.slice(10)).join('\n');
+
+  for (const scenario of ['race', 'repeated-race', 'no-change', 'rejected']) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'panorafus-publish-'));
+    try {
+      const remote = path.join(root, 'remote.git');
+      const work = path.join(root, 'work');
+      const racer = path.join(root, 'racer');
+      const bin = path.join(root, 'bin');
+      const attempts = path.join(root, 'attempts');
+      fs.mkdirSync(work);
+      fs.mkdirSync(racer);
+      fs.mkdirSync(bin);
+      const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+      git(root, 'init', '--bare', remote);
+      git(work, 'init', '-b', 'main');
+      for (const dir of [work, racer]) {
+        if (dir === racer) git(dir, 'init', '-b', 'main');
+        git(dir, 'config', 'user.name', 'Test');
+        git(dir, 'config', 'user.email', 'test@example.invalid');
+        git(dir, 'remote', 'add', 'origin', remote);
+      }
+      fs.mkdirSync(path.join(work, 'public', 'api'), { recursive: true });
+      fs.mkdirSync(path.join(work, 'public', 'syndication'), { recursive: true });
+      fs.writeFileSync(path.join(work, 'input'), 'initial\n');
+      fs.writeFileSync(path.join(work, 'PANORAFUS_DASHBOARD.md'), scenario === 'no-change' ? 'initial\n' : 'old\n');
+      fs.writeFileSync(path.join(work, 'public', 'api', 'snapshot'), 'old\n');
+      fs.writeFileSync(path.join(work, 'public', 'syndication', 'feed'), 'old\n');
+      git(work, 'add', '.');
+      git(work, 'commit', '-m', 'Initial');
+      git(work, 'push', 'origin', 'main');
+      git(racer, 'fetch', 'origin', 'main');
+      git(racer, 'checkout', '-B', 'main', 'FETCH_HEAD');
+      if (scenario === 'rejected') {
+        fs.writeFileSync(path.join(remote, 'hooks', 'pre-receive'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+      }
+      fs.writeFileSync(path.join(bin, 'npm'), `#!/bin/sh
+set -e
+echo attempt >> "$ATTEMPTS"
+cat input > PANORAFUS_DASHBOARD.md
+if [ "$SCENARIO" = repeated-race ] || { [ "$SCENARIO" = race ] && [ ! -f "$RACER/advanced" ]; }; then
+  echo "latest-$(wc -l < "$ATTEMPTS")" > "$RACER/input"
+  touch "$RACER/advanced"
+  git -C "$RACER" add input
+  git -C "$RACER" commit -m concurrent
+  git -C "$RACER" push origin main
+fi
+`, { mode: 0o755 });
+      const result = spawnSync('bash', ['-e', '-c', script], {
+        cwd: work,
+        encoding: 'utf8',
+        env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, BRANCH: 'main', RACER: racer, ATTEMPTS: attempts, SCENARIO: scenario }
+      });
+      const attemptCount = fs.readFileSync(attempts, 'utf8').trim().split('\n').length;
+      if (scenario === 'race') {
+        assert.equal(result.status, 0, result.stderr);
+        assert.equal(attemptCount, 2);
+        assert.equal(git(root, '--git-dir', remote, 'show', 'main:PANORAFUS_DASHBOARD.md'), 'latest-1');
+        assert.equal(git(root, '--git-dir', remote, 'show', 'main:input'), 'latest-1');
+      } else if (scenario === 'no-change') {
+        assert.equal(result.status, 0, result.stderr);
+        assert.equal(attemptCount, 1);
+        assert.equal(git(root, '--git-dir', remote, 'rev-list', '--count', 'main'), '1');
+      } else if (scenario === 'repeated-race') {
+        assert.notEqual(result.status, 0);
+        assert.equal(attemptCount, 3);
+        assert.equal(git(root, '--git-dir', remote, 'show', 'main:input'), 'latest-3');
+        assert.equal(git(root, '--git-dir', remote, 'show', 'main:PANORAFUS_DASHBOARD.md'), 'old');
+      } else {
+        assert.notEqual(result.status, 0);
+        assert.equal(attemptCount, 1);
+        assert.equal(git(root, '--git-dir', remote, 'show', 'main:PANORAFUS_DASHBOARD.md'), 'old');
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }
 });
 
 test('mdBook build installs Rust and only configures Pages for manual deployments', () => {
